@@ -1,0 +1,136 @@
+{
+ "environment": {
+  "cpu": "Apple M2 Max",
+  "python": "3.13.14",
+  "torch": "2.16.0",
+  "threads": 8,
+  "loadAverage": [
+   10.26,
+   9.74,
+   9.57
+  ]
+ },
+ "batch": 32,
+ "rows": [
+  {
+   "threads": 4,
+   "layers": 2,
+   "heads": 4,
+   "width": 128,
+   "context": 128,
+   "parameters": 937472,
+   "medianMilliseconds": 62.70929193124175,
+   "minMilliseconds": 59.840125031769276,
+   "maxMilliseconds": 72.76883290614933,
+   "steps": 25
+  },
+  {
+   "threads": 4,
+   "layers": 4,
+   "heads": 4,
+   "width": 192,
+   "context": 128,
+   "parameters": 2590848,
+   "medianMilliseconds": 140.19370800815523,
+   "minMilliseconds": 131.674624979496,
+   "maxMilliseconds": 177.41683300118893,
+   "steps": 25
+  },
+  {
+   "threads": 4,
+   "layers": 4,
+   "heads": 4,
+   "width": 256,
+   "context": 128,
+   "parameters": 4240896,
+   "medianMilliseconds": 187.09120794665068,
+   "minMilliseconds": 179.50074991676956,
+   "maxMilliseconds": 204.80483397841454,
+   "steps": 25
+  },
+  {
+   "threads": 4,
+   "layers": 6,
+   "heads": 6,
+   "width": 384,
+   "context": 128,
+   "parameters": 12269568,
+   "medianMilliseconds": 473.0546249775216,
+   "minMilliseconds": 424.84774999320507,
+   "maxMilliseconds": 780.8555830270052,
+   "steps": 25
+  },
+  {
+   "threads": 4,
+   "layers": 4,
+   "heads": 4,
+   "width": 192,
+   "context": 256,
+   "parameters": 2615424,
+   "medianMilliseconds": 320.70841698441654,
+   "minMilliseconds": 283.7263750843704,
+   "maxMilliseconds": 336.04170894250274,
+   "steps": 25
+  },
+  {
+   "threads": 8,
+   "layers": 2,
+   "heads": 4,
+   "width": 128,
+   "context": 128,
+   "parameters": 937472,
+   "medianMilliseconds": 56.2449999852106,
+   "minMilliseconds": 51.35470803361386,
+   "maxMilliseconds": 88.77950010355562,
+   "steps": 25
+  },
+  {
+   "threads": 8,
+   "layers": 4,
+   "heads": 4,
+   "width": 192,
+   "context": 128,
+   "parameters": 2590848,
+   "medianMilliseconds": 116.4494160329923,
+   "minMilliseconds": 103.16004208289087,
+   "maxMilliseconds": 132.23724998533726,
+   "steps": 25
+  },
+  {
+   "threads": 8,
+   "layers": 4,
+   "heads": 4,
+   "width": 256,
+   "context": 128,
+   "parameters": 4240896,
+   "medianMilliseconds": 166.7378330603242,
+   "minMilliseconds": 155.5851249722764,
+   "maxMilliseconds": 203.61129206139594,
+   "steps": 25
+  },
+  {
+   "threads": 8,
+   "layers": 6,
+   "heads": 6,
+   "width": 384,
+   "context": 128,
+   "parameters": 12269568,
+   "medianMilliseconds": 413.7503340607509,
+   "minMilliseconds": 353.05833304300904,
+   "maxMilliseconds": 698.2017080299556,
+   "steps": 25
+  },
+  {
+   "threads": 8,
+   "layers": 4,
+   "heads": 4,
+   "width": 192,
+   "context": 256,
+   "parameters": 2615424,
+   "medianMilliseconds": 263.6424161028117,
+   "minMilliseconds": 237.157916999422,
+   "maxMilliseconds": 328.0822919914499,
+   "steps": 25
+  }
+ ]
+}

@@ -1,17 +1,56 @@
 # orc-mini-gpt
 
-벡터와 임베딩에서 출발해 Word2Vec, 자동 미분, 토크나이저, 미니 GPT를 직접 만들고 MacBook CPU에서 학습시키는 프로젝트입니다. 단계별 설명은 위키의 [Mini GPT From Scratch 커리큘럼](https://wiki.orchwang.dev/2026/11/17/mini-gpt-from-scratch-curriculum.html)에 있습니다.
+벡터와 임베딩에서 출발해 Word2Vec, 자동 미분, 토크나이저, 미니 GPT를 직접 만들고 MacBook CPU에서 학습시키는 프로젝트입니다. 단계별 설명과 측정 결과는 위키의 [Mini GPT From Scratch 커리큘럼](https://wiki.orchwang.dev/2026/11/17/mini-gpt-from-scratch-curriculum.html)에 있습니다.
 
-- `ts/`: 1~3단계. TypeScript, 런타임 의존성 없음. Node 22.18 이상.
-- `results/`: 실행 결과(JSON)와 거기서 생성한 표와 그래프.
+| 폴더 | 내용 |
+| --- | --- |
+| `ts/` | 1~3단계와 표·그래프 생성. TypeScript, 런타임 의존성 없음 |
+| `py/` | 4~8단계. Python 3.13, PyTorch CPU |
+| `results/` | 실행 결과(JSON, 로그)와 거기서 생성한 표(`.md`), 그래프(`.svg`) |
+| `data/`, `checkpoints/` | 코퍼스와 모델 파일. 저장소에 넣지 않으며 아래 명령으로 만듭니다 |
+
+## 준비
+
+Node 22.18 이상과 [uv](https://docs.astral.sh/uv/)가 필요합니다.
+
+```bash
+(cd ts && npm ci)
+(cd py && uv sync)
+```
+
+## 테스트
+
+테스트에는 코퍼스가 필요 없습니다.
+
+```bash
+(cd ts && npm test && npm run typecheck)
+(cd py && uv run pytest)
+```
 
 ## 실행
 
+2단계부터는 [위키 저장소](https://github.com/orchwang/orchwang.github.io)의 클론이 필요합니다. 코퍼스는 커밋 `90f50dd`에서 꺼내므로 작업 중인 파일의 영향을 받지 않습니다.
+
 ```bash
 cd ts
-npm ci
-npm test
-npm run typecheck
-npm run stage1   # results/stage1/results.json
-npm run report   # results/의 JSON으로 표(.md)와 그래프(.svg) 생성
+npm run stage1
+npm run corpus -- <위키 저장소 경로>   # data/corpus.jsonl
+npm run stage2                         # 설정 이름을 붙이면 그 실험만 다시 실행
+npm run stage3
+
+cd ../py
+uv run python -m minigpt.stage4        # 토크나이저, data/*.bin
+uv run python -m minigpt.stage5        # 학습 전 모델 검사
+uv run python -m minigpt.sizing        # 모델 크기별 스텝 시간
+uv run python -m minigpt.train main --steps 9000 --output stage6/main.json
+uv run python -m minigpt.stage6        # 새 프로세스에서 재현 확인
+uv run python -m minigpt.train dropout --steps 9000 --dropout 0.2 --output stage7/dropout.json
+uv run python -m minigpt.train quarter --steps 9000 --data-share 0.25 --output stage7/quarter.json
+uv run python -m minigpt.train small --steps 9000 --layers 2 --width 128 --output stage7/small.json
+uv run python -m minigpt.stage8        # 생성 설정 비교
+
+cd ../ts
+npm run report                         # results/의 JSON으로 표와 그래프 생성
 ```
+
+학습은 `--max-seconds`(기본 1,300초)를 넘으면 `checkpoints/<이름>/last.pt`에 저장하고 멈춥니다. 같은 명령을 다시 실행하면 이어서 학습합니다.
