@@ -91,3 +91,36 @@ export function table(head: readonly string[], rows: ReadonlyArray<ReadonlyArray
   const line = (cells: ReadonlyArray<string | number>) => `| ${cells.map((c) => String(c).replace(/\|/g, "\\|").replace(/\n/g, "⏎")).join(" | ")} |`;
   return [line(head), line(head.map(() => "---")), ...rows.map(line), ""].join("\n");
 }
+
+/** Rows attend to columns. Cell opacity is the weight, and cells of at least 0.2 also print it. */
+export function attentionHeatmap(title: string, description: string, tokens: readonly string[], weights: ReadonlyArray<readonly number[]>): string {
+  const [cell, left, top] = [40, 96, 84];
+  const width = left + tokens.length * cell + 16;
+  const height = top + tokens.length * cell + 14;
+  const text = (x: number, y: number, body: string, extra: string) => `  <text x="${x}" y="${y}" font-size="12" fill="currentColor" ${extra}>${escape(body)}</text>`;
+  const label = (token: string) => token.replace(/^ /, "␣");
+  const out = [
+    `<svg role="img" aria-label="${escape(description)}" viewBox="0 0 ${width} ${height}" width="${width}" xmlns="http://www.w3.org/2000/svg">`,
+    `  <title>${escape(title)}</title>`,
+    text(width / 2, 18, title, 'text-anchor="middle" font-weight="700"'),
+  ];
+  tokens.forEach((token, i) => {
+    out.push(text(left + i * cell + cell / 2, i % 2 ? top - 26 : top - 8, label(token), 'text-anchor="middle"'));
+    out.push(text(left - 8, top + i * cell + cell / 2 + 4, label(token), 'text-anchor="end"'));
+  });
+  weights.forEach((row, i) => row.forEach((weight, j) => {
+    const [x, y] = [left + j * cell, top + i * cell];
+    out.push(j > i
+      ? `  <rect x="${x + 1}" y="${y + 1}" width="${cell - 2}" height="${cell - 2}" fill="none" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 3" opacity="0.35"/>`
+      : `  <rect x="${x + 1}" y="${y + 1}" width="${cell - 2}" height="${cell - 2}" fill="var(--accent-color)" fill-opacity="${(weight * 0.55).toFixed(3)}" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.35"/>`);
+    if (weight >= 0.2) out.push(text(x + cell / 2, y + cell / 2 + 4, weight.toFixed(2), 'text-anchor="middle"'));
+  }));
+  return [...out, "</svg>", ""].join("\n");
+}
+
+/** Generated text as one table cell: control characters become \ufffd, and Markdown and HTML stay literal. */
+export function literalCell(text: string, length = Infinity): string {
+  const flat = text.replace(/\s+/g, " ").replace(/\p{Cc}/gu, "\ufffd").trim();
+  const cut = flat.length > length ? `${flat.slice(0, length)}…` : flat;
+  return cut.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/[\\`*_[\]{}$~#:]/g, "\\$&");
+}

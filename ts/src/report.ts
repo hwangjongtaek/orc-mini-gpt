@@ -1,9 +1,16 @@
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
-import { REPO } from "./results.ts";
 import { stage1 } from "./report/stage1.ts";
+import { stage2 } from "./report/stage2.ts";
+import { REPO } from "./results.ts";
 
-const reports = { stage1 };
+const REPORTS = [
+  { needs: ["stage1/results.json"], report: stage1 },
+  { needs: ["stage2/results.json"], report: stage2 },
+];
 
-for (const [name, report] of Object.entries(reports))
-  if (existsSync(resolve(REPO, "results", name))) report();
+for (const { needs, report } of REPORTS) {
+  const missing = needs.filter((file) => !existsSync(resolve(REPO, "results", file)));
+  if (missing.length === 0) report();
+  else console.log(`skipped: missing results/${missing.join(", results/")}`);
+}

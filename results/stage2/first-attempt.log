@@ -1,0 +1,10 @@
+기준 33.0s 4.159 2.712 {"relatedPairs":24,"relatedCosine":0.9451502618099993,"randomCosine":0.9681191798265448,"medianRank":142,"inTop10":6,"sameStemInTop10":0}
+기준, 시드 2 43.8s 4.159 2.714 {"relatedPairs":24,"relatedCosine":0.9464172031459492,"randomCosine":0.9669911715271503,"medianRank":332,"inTop10":4,"sameStemInTop10":0}
+기준, 시드 3 26.6s 4.159 2.713 {"relatedPairs":24,"relatedCosine":0.9482128962172792,"randomCosine":0.9670913658885495,"medianRank":422,"inTop10":9,"sameStemInTop10":0}
+윈도 2 17.2s 4.159 2.723 {"relatedPairs":24,"relatedCosine":0.9776622644634007,"randomCosine":0.9815609873672428,"medianRank":2251,"inTop10":3,"sameStemInTop10":0}
+윈도 8 43.7s 4.158 2.654 {"relatedPairs":24,"relatedCosine":0.8798321720375987,"randomCosine":0.8850697633756585,"medianRank":52,"inTop10":9,"sameStemInTop10":0}
+차원 16 11.8s 4.159 2.694 {"relatedPairs":24,"relatedCosine":0.8971136651446726,"randomCosine":0.9203380263741203,"medianRank":548,"inTop10":3,"sameStemInTop10":0}
+차원 128 45.1s 4.159 2.720 {"relatedPairs":24,"relatedCosine":0.9693084400421018,"randomCosine":0.9810337271563607,"medianRank":45,"inTop10":7,"sameStemInTop10":0}
+학습률 0.005 28.1s 4.159 3.137 {"relatedPairs":24,"relatedCosine":0.9840496309150554,"randomCosine":0.8973908554392441,"medianRank":750,"inTop10":0,"sameStemInTop10":0}
+학습률 0.1 27.0s 3.858 2.177 {"relatedPairs":24,"relatedCosine":0.6254141357922403,"randomCosine":0.3167977464782864,"medianRank":37,"inTop10":6,"sameStemInTop10":0}
+Error: unknown word: 프로도
