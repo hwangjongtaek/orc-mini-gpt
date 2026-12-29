@@ -1,0 +1,38 @@
+<svg role="img" aria-label="차원이 2에서 512로 늘면 무작위 벡터 쌍의 코사인 절댓값 평균이 0.634에서 0.035로 줄어드는 선 그래프." viewBox="0 0 640 360" width="640" xmlns="http://www.w3.org/2000/svg">
+  <title>무작위 벡터 200개의 쌍별 코사인 절댓값</title>
+  <text x="320.0" y="20.0" font-size="13" fill="currentColor" text-anchor="middle" font-weight="700">무작위 벡터 200개의 쌍별 코사인 절댓값</text>
+  <line x1="58" y1="306.0" x2="622" y2="306.0" stroke="currentColor" stroke-width="1" opacity="0.15"/>
+  <text x="50.0" y="310.0" font-size="13" fill="currentColor" text-anchor="end">0</text>
+  <line x1="58" y1="248.4" x2="622" y2="248.4" stroke="currentColor" stroke-width="1" opacity="0.15"/>
+  <text x="50.0" y="252.4" font-size="13" fill="currentColor" text-anchor="end">0.25</text>
+  <line x1="58" y1="190.8" x2="622" y2="190.8" stroke="currentColor" stroke-width="1" opacity="0.15"/>
+  <text x="50.0" y="194.8" font-size="13" fill="currentColor" text-anchor="end">0.5</text>
+  <line x1="58" y1="133.1" x2="622" y2="133.1" stroke="currentColor" stroke-width="1" opacity="0.15"/>
+  <text x="50.0" y="137.1" font-size="13" fill="currentColor" text-anchor="end">0.75</text>
+  <line x1="58" y1="75.5" x2="622" y2="75.5" stroke="currentColor" stroke-width="1" opacity="0.15"/>
+  <text x="50.0" y="79.5" font-size="13" fill="currentColor" text-anchor="end">1</text>
+  <text x="58.0" y="326.0" font-size="13" fill="currentColor" text-anchor="middle">2</text>
+  <text x="199.0" y="326.0" font-size="13" fill="currentColor" text-anchor="middle">8</text>
+  <text x="340.0" y="326.0" font-size="13" fill="currentColor" text-anchor="middle">32</text>
+  <text x="481.0" y="326.0" font-size="13" fill="currentColor" text-anchor="middle">128</text>
+  <text x="622.0" y="326.0" font-size="13" fill="currentColor" text-anchor="middle">512</text>
+  <line x1="58" y1="306" x2="622" y2="306" stroke="currentColor" stroke-width="1.5"/>
+  <text x="340.0" y="350.0" font-size="13" fill="currentColor" text-anchor="middle">차원 (로그 눈금)</text>
+  <text x="8.0" y="54.0" font-size="13" fill="currentColor" >|코사인|</text>
+  <line x1="148.0" y1="40" x2="174.0" y2="40" stroke="var(--accent-color)" stroke-width="2.2"/>
+  <text x="180.0" y="44.0" font-size="13" fill="currentColor" >평균</text>
+  <polyline points="58.0,159.8 199.0,239.2 340.0,273.0 481.0,289.9 622.0,297.9" fill="none" stroke="var(--accent-color)" stroke-width="2.2" stroke-linejoin="round"/>
+  <circle cx="58.0" cy="159.8" r="4" fill="var(--accent-color)"/>
+  <circle cx="199.0" cy="239.2" r="4" fill="var(--accent-color)"/>
+  <circle cx="340.0" cy="273.0" r="4" fill="var(--accent-color)"/>
+  <circle cx="481.0" cy="289.9" r="4" fill="var(--accent-color)"/>
+  <circle cx="622.0" cy="297.9" r="4" fill="var(--accent-color)"/>
+  <line x1="385.0" y1="40" x2="411.0" y2="40" stroke="var(--lore-arcane)" stroke-width="2.2" stroke-dasharray="7 4"/>
+  <text x="417.0" y="44.0" font-size="13" fill="currentColor" >최대</text>
+  <polyline points="58.0,75.5 199.0,84.7 340.0,163.0 481.0,220.2 622.0,264.3" fill="none" stroke="var(--lore-arcane)" stroke-width="2.2" stroke-dasharray="7 4" stroke-linejoin="round"/>
+  <circle cx="58.0" cy="75.5" r="4" fill="var(--lore-arcane)"/>
+  <circle cx="199.0" cy="84.7" r="4" fill="var(--lore-arcane)"/>
+  <circle cx="340.0" cy="163.0" r="4" fill="var(--lore-arcane)"/>
+  <circle cx="481.0" cy="220.2" r="4" fill="var(--lore-arcane)"/>
+  <circle cx="622.0" cy="264.3" r="4" fill="var(--lore-arcane)"/>
+</svg>

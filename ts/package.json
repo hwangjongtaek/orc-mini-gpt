@@ -1,0 +1,21 @@
+{
+  "name": "orc-mini-gpt-ts",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test 'test/*.test.ts'",
+    "typecheck": "tsc --noEmit",
+    "stage1": "node src/stage1.ts",
+    "corpus": "node src/corpus.ts",
+    "stage2": "node src/stage2.ts",
+    "stage3": "node src/stage3.ts",
+    "report": "node src/report.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^7.1.2"
+  }
+}

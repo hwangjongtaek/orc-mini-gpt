@@ -1,0 +1,504 @@
+{
+ "environment": {
+  "cpu": "Apple M2 Max",
+  "node": "v22.23.1",
+  "loadAverage": [
+   18.1,
+   12.43,
+   11.24
+  ]
+ },
+ "seed": 42,
+ "axes": [
+  "동물",
+  "과일",
+  "도시",
+  "언어",
+  "크기",
+  "사람과 가까움"
+ ],
+ "table": {
+  "강아지": [
+   0.9,
+   0,
+   0,
+   0,
+   0.2,
+   0.9
+  ],
+  "고양이": [
+   0.9,
+   0,
+   0,
+   0,
+   0.1,
+   0.8
+  ],
+  "호랑이": [
+   0.9,
+   0,
+   0,
+   0,
+   0.8,
+   0.1
+  ],
+  "사과": [
+   0,
+   0.9,
+   0,
+   0,
+   0.1,
+   0.5
+  ],
+  "바나나": [
+   0,
+   0.9,
+   0,
+   0,
+   0.2,
+   0.4
+  ],
+  "수박": [
+   0,
+   0.9,
+   0,
+   0,
+   0.6,
+   0.3
+  ],
+  "서울": [
+   0,
+   0,
+   0.9,
+   0,
+   0.9,
+   0.6
+  ],
+  "부산": [
+   0,
+   0,
+   0.9,
+   0,
+   0.7,
+   0.5
+  ],
+  "도쿄": [
+   0,
+   0,
+   0.9,
+   0,
+   1,
+   0.3
+  ],
+  "파이썬": [
+   0.1,
+   0,
+   0,
+   0.9,
+   0.6,
+   0.7
+  ],
+  "러스트": [
+   0,
+   0,
+   0,
+   0.9,
+   0.4,
+   0.2
+  ],
+  "타입스크립트": [
+   0,
+   0,
+   0,
+   0.9,
+   0.5,
+   0.5
+  ]
+ },
+ "comparison": [
+  {
+   "a": "강아지",
+   "b": "고양이",
+   "oneHot": {
+    "cosine": 0,
+    "distance": 1.4142135623730951
+   },
+   "dense": {
+    "cosine": 0.9956374555503963,
+    "distance": 0.1414213562373095
+   }
+  },
+  {
+   "a": "강아지",
+   "b": "호랑이",
+   "oneHot": {
+    "cosine": 0,
+    "distance": 1.4142135623730951
+   },
+   "dense": {
+    "cosine": 0.6808875502473677,
+    "distance": 1
+   }
+  },
+  {
+   "a": "강아지",
+   "b": "서울",
+   "oneHot": {
+    "cosine": 0,
+    "distance": 1.4142135623730951
+   },
+   "dense": {
+    "cosine": 0.39714203539289716,
+    "distance": 1.4832396974191324
+   }
+  },
+  {
+   "a": "서울",
+   "b": "부산",
+   "oneHot": {
+    "cosine": 0,
+    "distance": 1.4142135623730951
+   },
+   "dense": {
+    "cosine": 0.9932322306135755,
+    "distance": 0.22360679774997902
+   }
+  },
+  {
+   "a": "사과",
+   "b": "파이썬",
+   "oneHot": {
+    "cosine": 0,
+    "distance": 1.4142135623730951
+   },
+   "dense": {
+    "cosine": 0.30671409353442713,
+    "distance": 1.3856406460551018
+   }
+  }
+ ],
+ "oneHotAllPairs": {
+  "pairs": 66,
+  "cosines": [
+   0
+  ],
+  "distances": [
+   1.4142135623730951
+  ]
+ },
+ "neighbors": {
+  "강아지": [
+   {
+    "word": "고양이",
+    "similarity": 0.9956374555503963
+   },
+   {
+    "word": "호랑이",
+    "similarity": 0.6808875502473677
+   },
+   {
+    "word": "파이썬",
+    "similarity": 0.5045067793375211
+   }
+  ],
+  "고양이": [
+   {
+    "word": "강아지",
+    "similarity": 0.9956374555503963
+   },
+   {
+    "word": "호랑이",
+    "similarity": 0.6643835616438357
+   },
+   {
+    "word": "파이썬",
+    "similarity": 0.45469867142762543
+   }
+  ],
+  "호랑이": [
+   {
+    "word": "강아지",
+    "similarity": 0.6808875502473677
+   },
+   {
+    "word": "고양이",
+    "similarity": 0.6643835616438357
+   },
+   {
+    "word": "도쿄",
+    "similarity": 0.4983389858047342
+   }
+  ],
+  "사과": [
+   {
+    "word": "바나나",
+    "similarity": 0.990796922525471
+   },
+   {
+    "word": "수박",
+    "similarity": 0.878462061858963
+   },
+   {
+    "word": "강아지",
+    "similarity": 0.35265652607037457
+   }
+  ],
+  "바나나": [
+   {
+    "word": "사과",
+    "similarity": 0.990796922525471
+   },
+   {
+    "word": "수박",
+    "similarity": 0.9307720632159983
+   },
+   {
+    "word": "강아지",
+    "similarity": 0.30891945531153414
+   }
+  ],
+  "수박": [
+   {
+    "word": "바나나",
+    "similarity": 0.9307720632159983
+   },
+   {
+    "word": "사과",
+    "similarity": 0.878462061858963
+   },
+   {
+    "word": "서울",
+    "similarity": 0.4558423058385518
+   }
+  ],
+  "서울": [
+   {
+    "word": "부산",
+    "similarity": 0.9932322306135755
+   },
+   {
+    "word": "도쿄",
+    "similarity": 0.9744339542013497
+   },
+   {
+    "word": "파이썬",
+    "similarity": 0.5279349360284545
+   }
+  ],
+  "부산": [
+   {
+    "word": "서울",
+    "similarity": 0.9932322306135755
+   },
+   {
+    "word": "도쿄",
+    "similarity": 0.9673094676017878
+   },
+   {
+    "word": "파이썬",
+    "similarity": 0.47859332869442844
+   }
+  ],
+  "도쿄": [
+   {
+    "word": "서울",
+    "similarity": 0.9744339542013497
+   },
+   {
+    "word": "부산",
+    "similarity": 0.9673094676017878
+   },
+   {
+    "word": "호랑이",
+    "similarity": 0.4983389858047342
+   }
+  ],
+  "파이썬": [
+   {
+    "word": "타입스크립트",
+    "similarity": 0.9870950462093041
+   },
+   {
+    "word": "러스트",
+    "similarity": 0.9162796450737745
+   },
+   {
+    "word": "서울",
+    "similarity": 0.5279349360284545
+   }
+  ],
+  "러스트": [
+   {
+    "word": "타입스크립트",
+    "similarity": 0.964998512872726
+   },
+   {
+    "word": "파이썬",
+    "similarity": 0.9162796450737745
+   },
+   {
+    "word": "서울",
+    "similarity": 0.33942822680518964
+   }
+  ],
+  "타입스크립트": [
+   {
+    "word": "파이썬",
+    "similarity": 0.9870950462093041
+   },
+   {
+    "word": "러스트",
+    "similarity": 0.964998512872726
+   },
+   {
+    "word": "서울",
+    "similarity": 0.46568582690734034
+   }
+  ]
+ },
+ "oneHotTimesTableEqualsLookup": true,
+ "byDimension": [
+  {
+   "dimensions": 1,
+   "zeroVectors": 8,
+   "neighbors": [
+    {
+     "word": "고양이",
+     "similarity": 1
+    },
+    {
+     "word": "호랑이",
+     "similarity": 1
+    },
+    {
+     "word": "파이썬",
+     "similarity": 1
+    }
+   ]
+  },
+  {
+   "dimensions": 2,
+   "zeroVectors": 5,
+   "neighbors": [
+    {
+     "word": "고양이",
+     "similarity": 1
+    },
+    {
+     "word": "호랑이",
+     "similarity": 1
+    },
+    {
+     "word": "파이썬",
+     "similarity": 1
+    }
+   ]
+  },
+  {
+   "dimensions": 4,
+   "zeroVectors": 0,
+   "neighbors": [
+    {
+     "word": "고양이",
+     "similarity": 1
+    },
+    {
+     "word": "호랑이",
+     "similarity": 1
+    },
+    {
+     "word": "파이썬",
+     "similarity": 0.11043152607484655
+    }
+   ]
+  },
+  {
+   "dimensions": 5,
+   "zeroVectors": 0,
+   "neighbors": [
+    {
+     "word": "고양이",
+     "similarity": 0.9941724026247172
+    },
+    {
+     "word": "호랑이",
+     "similarity": 0.8737320572754272
+    },
+    {
+     "word": "파이썬",
+     "similarity": 0.20968570698276365
+    }
+   ]
+  },
+  {
+   "dimensions": 6,
+   "zeroVectors": 0,
+   "neighbors": [
+    {
+     "word": "고양이",
+     "similarity": 0.9956374555503963
+    },
+    {
+     "word": "호랑이",
+     "similarity": 0.6808875502473677
+    },
+    {
+     "word": "파이썬",
+     "similarity": 0.5045067793375211
+    }
+   ]
+  }
+ ],
+ "random": [
+  {
+   "dimensions": 2,
+   "pairs": 19900,
+   "meanAbsCosine": 0.63421011106485,
+   "maxAbsCosine": 0.9999999999690998
+  },
+  {
+   "dimensions": 8,
+   "pairs": 19900,
+   "meanAbsCosine": 0.2897648989738909,
+   "maxAbsCosine": 0.960048702119175
+  },
+  {
+   "dimensions": 32,
+   "pairs": 19900,
+   "meanAbsCosine": 0.14301044925198128,
+   "maxAbsCosine": 0.6203771529555141
+  },
+  {
+   "dimensions": 128,
+   "pairs": 19900,
+   "meanAbsCosine": 0.06980617999906989,
+   "maxAbsCosine": 0.37247246719550114
+  },
+  {
+   "dimensions": 512,
+   "pairs": 19900,
+   "meanAbsCosine": 0.03497211898262478,
+   "maxAbsCosine": 0.18089131889632845
+  }
+ ],
+ "storage": [
+  {
+   "vocabulary": 12,
+   "oneHotNumbers": 144,
+   "denseNumbers": 72,
+   "denseDimensions": 6
+  },
+  {
+   "vocabulary": 10000,
+   "oneHotNumbers": 100000000,
+   "denseNumbers": 1280000,
+   "denseDimensions": 128
+  },
+  {
+   "vocabulary": 50000,
+   "oneHotNumbers": 2500000000,
+   "denseNumbers": 6400000,
+   "denseDimensions": 128
+  }
+ ]
+}
