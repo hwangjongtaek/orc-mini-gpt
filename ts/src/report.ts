@@ -15,7 +15,7 @@ const REPORTS = [
   { needs: ["stage4/results.json"], report: stage4 },
   { needs: ["stage5/results.json"], report: stage5 },
   { needs: ["stage6/main.json", "stage6/sizing.json", "stage6/reload.json"], report: stage6 },
-  { needs: VARIANTS.map((v) => v.file), report: stage7 },
+  { needs: [...VARIANTS.map((v) => v.file), "stage7/checkpoints.json"], report: stage7 },
 ];
 
 for (const { needs, report } of REPORTS) {

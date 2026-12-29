@@ -47,6 +47,7 @@ uv run python -m minigpt.stage6        # 새 프로세스에서 재현 확인
 uv run python -m minigpt.train dropout --steps 9000 --dropout 0.2 --output stage7/dropout.json
 uv run python -m minigpt.train quarter --steps 9000 --data-share 0.25 --output stage7/quarter.json
 uv run python -m minigpt.train small --steps 9000 --layers 2 --width 128 --output stage7/small.json
+uv run python -m minigpt.stage7        # 최저점과 마지막 체크포인트 비교
 uv run python -m minigpt.stage8        # 생성 설정 비교
 
 cd ../ts

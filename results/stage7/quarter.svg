@@ -1,0 +1,30 @@
+<svg role="img" aria-label="검증 손실은 1,000스텝에서 5.10로 가장 낮고 9.71까지 오른다. 학습 손실은 0.23까지 내려간다." viewBox="0 0 640 360" width="640" xmlns="http://www.w3.org/2000/svg">
+  <title>학습 데이터 25%의 학습 손실과 검증 손실</title>
+  <text x="320.0" y="20.0" font-size="13" fill="currentColor" text-anchor="middle" font-weight="700">학습 데이터 25%의 학습 손실과 검증 손실</text>
+  <line x1="58" y1="298.4" x2="622" y2="298.4" stroke="currentColor" stroke-width="1" opacity="0.15"/>
+  <text x="50.0" y="302.4" font-size="13" fill="currentColor" text-anchor="end">0</text>
+  <line x1="58" y1="241.4" x2="622" y2="241.4" stroke="currentColor" stroke-width="1" opacity="0.15"/>
+  <text x="50.0" y="245.4" font-size="13" fill="currentColor" text-anchor="end">2.5</text>
+  <line x1="58" y1="184.4" x2="622" y2="184.4" stroke="currentColor" stroke-width="1" opacity="0.15"/>
+  <text x="50.0" y="188.4" font-size="13" fill="currentColor" text-anchor="end">5</text>
+  <line x1="58" y1="127.4" x2="622" y2="127.4" stroke="currentColor" stroke-width="1" opacity="0.15"/>
+  <text x="50.0" y="131.4" font-size="13" fill="currentColor" text-anchor="end">7.5</text>
+  <line x1="58" y1="70.4" x2="622" y2="70.4" stroke="currentColor" stroke-width="1" opacity="0.15"/>
+  <text x="50.0" y="74.4" font-size="13" fill="currentColor" text-anchor="end">10</text>
+  <text x="58.0" y="326.0" font-size="13" fill="currentColor" text-anchor="middle">0</text>
+  <text x="183.3" y="326.0" font-size="13" fill="currentColor" text-anchor="middle">2,000</text>
+  <text x="308.7" y="326.0" font-size="13" fill="currentColor" text-anchor="middle">4,000</text>
+  <text x="434.0" y="326.0" font-size="13" fill="currentColor" text-anchor="middle">6,000</text>
+  <text x="559.3" y="326.0" font-size="13" fill="currentColor" text-anchor="middle">8,000</text>
+  <line x1="58" y1="306" x2="622" y2="306" stroke="currentColor" stroke-width="1.5"/>
+  <text x="340.0" y="350.0" font-size="13" fill="currentColor" text-anchor="middle">스텝</text>
+  <text x="8.0" y="54.0" font-size="13" fill="currentColor" >손실</text>
+  <line x1="148.0" y1="40" x2="174.0" y2="40" stroke="var(--accent-color)" stroke-width="2.2"/>
+  <text x="180.0" y="44.0" font-size="13" fill="currentColor" >학습</text>
+  <polyline points="58.0,108.1 73.7,174.1 89.3,191.9 105.0,202.1 120.7,211.6 136.3,220.6 152.0,229.3 167.7,238.7 183.3,246.6 199.0,254.8 214.7,261.1 230.3,266.3 246.0,271.2 261.7,274.5 277.3,277.7 293.0,280.2 308.7,282.5 324.3,284.0 340.0,285.5 355.7,286.5 371.3,287.3 387.0,288.2 402.7,289.2 418.3,289.7 434.0,290.2 449.7,290.7 465.3,291.1 481.0,291.5 496.7,291.8 512.3,292.0 528.0,292.2 543.7,292.5 559.3,292.6 575.0,292.8 590.7,292.9 606.3,292.9 622.0,293.0" fill="none" stroke="var(--accent-color)" stroke-width="2.2" stroke-linejoin="round"/>
+  <line x1="385.0" y1="40" x2="411.0" y2="40" stroke="var(--lore-arcane)" stroke-width="2.2" stroke-dasharray="7 4"/>
+  <text x="417.0" y="44.0" font-size="13" fill="currentColor" >검증</text>
+  <polyline points="58.0,108.1 73.7,168.6 89.3,179.0 105.0,181.7 120.7,182.0 136.3,179.6 152.0,175.6 167.7,169.5 183.3,162.4 199.0,155.0 214.7,147.6 230.3,140.8 246.0,133.1 261.7,126.5 277.3,120.6 293.0,114.4 308.7,109.0 324.3,104.6 340.0,100.2 355.7,96.7 371.3,93.5 387.0,90.3 402.7,88.0 418.3,85.8 434.0,84.4 449.7,82.6 465.3,81.6 481.0,80.2 496.7,80.0 512.3,78.8 528.0,78.2 543.7,78.0 559.3,77.8 575.0,77.8 590.7,77.1 606.3,77.0 622.0,77.0" fill="none" stroke="var(--lore-arcane)" stroke-width="2.2" stroke-dasharray="7 4" stroke-linejoin="round"/>
+  <line x1="120.7" y1="64" x2="120.7" y2="306" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.6"/>
+  <text x="126.7" y="78.0" font-size="13" fill="currentColor" text-anchor="start">검증 최저 5.103 (스텝 1,000)</text>
+</svg>

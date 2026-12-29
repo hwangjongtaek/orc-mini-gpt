@@ -1,0 +1,30 @@
+<svg role="img" aria-label="기준은 3,750스텝에서 4.39로 가장 낮다, 드롭아웃 0.2은 9,000스텝에서 4.23로 가장 낮다, 작은 모델은 8,750스텝에서 4.37로 가장 낮다." viewBox="0 0 640 360" width="640" xmlns="http://www.w3.org/2000/svg">
+  <title>설정별 검증 손실 (500스텝부터)</title>
+  <text x="320.0" y="20.0" font-size="13" fill="currentColor" text-anchor="middle" font-weight="700">설정별 검증 손실 (500스텝부터)</text>
+  <line x1="58" y1="288.5" x2="622" y2="288.5" stroke="currentColor" stroke-width="1" opacity="0.15"/>
+  <text x="50.0" y="292.5" font-size="13" fill="currentColor" text-anchor="end">4.25</text>
+  <line x1="58" y1="239.0" x2="622" y2="239.0" stroke="currentColor" stroke-width="1" opacity="0.15"/>
+  <text x="50.0" y="243.0" font-size="13" fill="currentColor" text-anchor="end">4.5</text>
+  <line x1="58" y1="189.5" x2="622" y2="189.5" stroke="currentColor" stroke-width="1" opacity="0.15"/>
+  <text x="50.0" y="193.5" font-size="13" fill="currentColor" text-anchor="end">4.75</text>
+  <line x1="58" y1="139.9" x2="622" y2="139.9" stroke="currentColor" stroke-width="1" opacity="0.15"/>
+  <text x="50.0" y="143.9" font-size="13" fill="currentColor" text-anchor="end">5</text>
+  <line x1="58" y1="90.4" x2="622" y2="90.4" stroke="currentColor" stroke-width="1" opacity="0.15"/>
+  <text x="50.0" y="94.4" font-size="13" fill="currentColor" text-anchor="end">5.25</text>
+  <text x="157.5" y="326.0" font-size="13" fill="currentColor" text-anchor="middle">2,000</text>
+  <text x="290.2" y="326.0" font-size="13" fill="currentColor" text-anchor="middle">4,000</text>
+  <text x="422.9" y="326.0" font-size="13" fill="currentColor" text-anchor="middle">6,000</text>
+  <text x="555.6" y="326.0" font-size="13" fill="currentColor" text-anchor="middle">8,000</text>
+  <line x1="58" y1="306" x2="622" y2="306" stroke="currentColor" stroke-width="1.5"/>
+  <text x="340.0" y="350.0" font-size="13" fill="currentColor" text-anchor="middle">스텝</text>
+  <text x="8.0" y="54.0" font-size="13" fill="currentColor" >손실</text>
+  <line x1="148.0" y1="40" x2="174.0" y2="40" stroke="var(--accent-color)" stroke-width="2.2"/>
+  <text x="180.0" y="44.0" font-size="13" fill="currentColor" >기준</text>
+  <polyline points="58.0,117.8 74.6,165.5 91.2,194.9 107.8,212.3 124.4,227.3 140.9,237.2 157.5,244.2 174.1,250.8 190.7,254.8 207.3,256.6 223.9,259.7 240.5,258.5 257.1,259.2 273.6,259.9 290.2,258.2 306.8,257.2 323.4,254.6 340.0,252.2 356.6,248.5 373.2,248.0 389.8,244.1 406.4,243.5 422.9,240.3 439.5,236.3 456.1,233.6 472.7,232.1 489.3,229.1 505.9,226.9 522.5,224.7 539.1,221.1 555.6,217.9 572.2,216.0 588.8,212.9 605.4,211.7 622.0,209.1" fill="none" stroke="var(--accent-color)" stroke-width="2.2" stroke-linejoin="round"/>
+  <line x1="306.0" y1="40" x2="332.0" y2="40" stroke="var(--lore-arcane)" stroke-width="2.2" stroke-dasharray="7 4"/>
+  <text x="338.0" y="44.0" font-size="13" fill="currentColor" >드롭아웃 0.2</text>
+  <polyline points="58.0,77.0 74.6,128.7 91.2,159.5 107.8,177.1 124.4,191.8 140.9,204.3 157.5,212.5 174.1,221.6 190.7,226.1 207.3,232.2 223.9,240.3 240.5,242.7 257.1,248.0 273.6,252.6 290.2,255.7 306.8,258.9 323.4,262.5 340.0,264.8 356.6,267.5 373.2,271.2 389.8,273.3 406.4,276.1 422.9,278.3 439.5,279.7 456.1,282.4 472.7,284.1 489.3,286.2 505.9,287.4 522.5,288.8 539.1,289.7 555.6,290.3 572.2,291.3 588.8,291.6 605.4,292.5 622.0,293.0" fill="none" stroke="var(--lore-arcane)" stroke-width="2.2" stroke-dasharray="7 4" stroke-linejoin="round"/>
+  <line x1="464.0" y1="40" x2="490.0" y2="40" stroke="var(--orc-green)" stroke-width="2.2" stroke-dasharray="2 4"/>
+  <text x="496.0" y="44.0" font-size="13" fill="currentColor" >작은 모델</text>
+  <polyline points="58.0,79.9 74.6,134.5 91.2,162.6 107.8,181.4 124.4,196.6 140.9,207.2 157.5,214.7 174.1,223.8 190.7,225.8 207.3,231.7 223.9,236.3 240.5,237.6 257.1,242.5 273.6,243.7 290.2,246.7 306.8,247.8 323.4,249.7 340.0,252.0 356.6,252.4 373.2,254.5 389.8,255.3 406.4,257.3 422.9,258.3 439.5,258.3 456.1,260.0 472.7,261.6 489.3,261.9 505.9,263.1 522.5,264.3 539.1,263.9 555.6,264.1 572.2,264.6 588.8,264.5 605.4,264.7 622.0,264.6" fill="none" stroke="var(--orc-green)" stroke-width="2.2" stroke-dasharray="2 4" stroke-linejoin="round"/>
+</svg>

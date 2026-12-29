@@ -14,6 +14,7 @@ interface Reload {
   wrongHeads: { heads: number; validationLoss: number }[];
   attention: { tokens: string[]; weights: number[][][][] };
 }
+interface Checkpoints { prompts: string[]; rows: { name: string; step: number; copied10: number; samples: string[] }[] }
 
 const count = (n: number) => n.toLocaleString("en-US");
 const minutes = (seconds: number) => (seconds / 60).toFixed(1);
@@ -64,18 +65,30 @@ export function stage7(): void {
     series: [{ name: "학습", points: main.history.map((p) => [p.step, p.train]) }, { name: "검증", points: main.history.map((p) => [p.step, p.validation]) }],
     markers: [{ x: low.step, label: `검증 최저 ${low.validation.toFixed(3)} (스텝 ${count(low.step)})` }],
   }));
-  for (const [key, title] of [["validation", "설정별 검증 손실"], ["train", "설정별 학습 손실"]] as const)
-    writeResult(`stage7/${key}.svg`, lineChart({
-      title, xLabel: "스텝", yLabel: "손실", description: `${title}. ${runs.map(({ name, run }) => `${name}은 마지막에 ${run.history.at(-1)![key].toFixed(2)}`).join(", ")}.`,
-      series: runs.map(({ name, run }) => ({ name, points: run.history.slice(1).map((p) => [p.step, p[key]]) })),
-    }));
+  const [quarter, others] = [runs.find((r) => r.name.includes("25%"))!.run, runs.filter((r) => !r.name.includes("25%"))];
+  writeResult("stage7/validation.svg", lineChart({
+    title: "설정별 검증 손실 (500스텝부터)", xLabel: "스텝", yLabel: "손실",
+    description: `${others.map(({ name, run }) => `${name}은 ${count(best(run).step)}스텝에서 ${best(run).validation.toFixed(2)}로 가장 낮다`).join(", ")}.`,
+    series: others.map(({ name, run }) => ({ name, points: run.history.filter((p) => p.step >= 500).map((p) => [p.step, p.validation]) })),
+  }));
+  writeResult("stage7/quarter.svg", lineChart({
+    title: "학습 데이터 25%의 학습 손실과 검증 손실", xLabel: "스텝", yLabel: "손실",
+    description: `검증 손실은 ${count(best(quarter).step)}스텝에서 ${best(quarter).validation.toFixed(2)}로 가장 낮고 ${quarter.history.at(-1)!.validation.toFixed(2)}까지 오른다. 학습 손실은 ${quarter.history.at(-1)!.train.toFixed(2)}까지 내려간다.`,
+    series: [{ name: "학습", points: quarter.history.map((p) => [p.step, p.train]) }, { name: "검증", points: quarter.history.map((p) => [p.step, p.validation]) }],
+    markers: [{ x: best(quarter).step, label: `검증 최저 ${best(quarter).validation.toFixed(3)} (스텝 ${count(best(quarter).step)})` }],
+  }));
   writeResult("stage7/comparison.md", table(
-    ["설정", "파라미터", "최저 검증 손실", "그 스텝", "마지막 학습 손실", "마지막 검증 손실", "마지막 차이", "전체 시간(분)"],
+    ["설정", "파라미터", "최저 검증 손실", "그 스텝", "마지막 학습 손실", "마지막 검증 손실", "마지막 차이"],
     runs.map(({ name, run }) => {
       const [b, last] = [best(run), run.history.at(-1)!];
-      return [name, count(run.parameters), b.validation.toFixed(3), count(b.step), last.train.toFixed(3), last.validation.toFixed(3), (last.validation - last.train).toFixed(3), minutes(total(run, "totalSeconds"))];
+      return [name, count(run.parameters), b.validation.toFixed(3), count(b.step), last.train.toFixed(3), last.validation.toFixed(3), (last.validation - last.train).toFixed(3)];
     }),
   ));
   writeResult("stage7/history.md", table(["스텝", "학습 손실", "검증 손실", "차이"],
     main.history.filter((p, i) => i % 4 === 0 || p.step === low.step).map((p) => [count(p.step), p.train.toFixed(3), p.validation.toFixed(3), (p.validation - p.train).toFixed(3)])));
+  const { prompts, rows } = readResult<Checkpoints>("stage7/checkpoints.json");
+  writeResult("stage7/checkpoints.md", table(["체크포인트", "스텝", "프롬프트", "이어 쓴 글 (시드 1)"], prompts.slice(0, 3).flatMap((prompt, i) =>
+    rows.map((row) => [row.name === "best" ? "검증 손실 최저" : "마지막", count(row.step), prompt, literalCell(row.samples[i], 170)]))));
+  writeResult("stage7/copied.md", table(["체크포인트", "스텝", "학습 글과 같은 10토큰"],
+    rows.map((row) => [row.name === "best" ? "검증 손실 최저" : "마지막", count(row.step), `${(row.copied10 * 100).toFixed(2)}%`])));
 }
