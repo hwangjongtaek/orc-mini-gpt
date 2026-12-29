@@ -64,3 +64,7 @@ npm run report                         # results/의 JSON으로 표와 그래프
 cd ts
 npm run corpus -- <Markdown 폴더>
 ```
+
+## 라이선스
+
+코드는 [MIT 라이선스](LICENSE)로 배포합니다. `corpus/`에 들어 있는 위키 글 본문은 MIT 라이선스에 포함되지 않으며, 저작권은 원저작자에게 있습니다.
