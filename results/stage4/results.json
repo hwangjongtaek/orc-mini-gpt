@@ -1,0 +1,447 @@
+{
+ "environment": {
+  "cpu": "Apple M2 Max",
+  "python": "3.13.14",
+  "torch": "2.16.0",
+  "threads": 8,
+  "loadAverage": [
+   8.82,
+   8.19,
+   9.17
+  ]
+ },
+ "split": {
+  "seed": 0,
+  "unit": "document",
+  "counts": {
+   "train": {
+    "documents": 391,
+    "characters": 2554573,
+    "tokens": 1344810
+   },
+   "validation": {
+    "documents": 43,
+    "characters": 280341,
+    "tokens": 146669
+   }
+  },
+  "removedValidationLines": 45,
+  "removedValidationCharacters": 1529,
+  "overlap": {
+   "sequenceWords": 8,
+   "sequences": 60092,
+   "shared": 156,
+   "documentsWithAny": 16,
+   "top": [
+    {
+     "path": "_posts/Engineering/Architecture/2026-06-19-architecture-essential-curriculum.md",
+     "sequences": 897,
+     "shared": 21,
+     "share": 0.023411371237458192
+    },
+    {
+     "path": "_posts/Articles/AI-Engineering/2026-09-20-mini-vibe-check-typesafe-jev.md",
+     "sequences": 923,
+     "shared": 21,
+     "share": 0.02275189599133261
+    },
+    {
+     "path": "_posts/Technology/Rust/2026-01-03-rust-lang-개요.md",
+     "sequences": 270,
+     "shared": 6,
+     "share": 0.022222222222222223
+    },
+    {
+     "path": "_posts/Technology/3D-Graphics/2026-11-21-hoyo-style-m10-props-architecture.md",
+     "sequences": 1466,
+     "shared": 23,
+     "share": 0.015688949522510234
+    },
+    {
+     "path": "_posts/Technology/Data-Engineering/2026-06-25-data-engineering-essential-curriculum.md",
+     "sequences": 1086,
+     "shared": 17,
+     "share": 0.01565377532228361
+    }
+   ]
+  }
+ },
+ "characterTokenizer": {
+  "unseenInValidation": 29,
+  "distinctUnseen": [
+   "½",
+   "ū",
+   "₊",
+   "❄",
+   "古",
+   "家",
+   "射",
+   "後",
+   "技",
+   "投",
+   "最",
+   "期",
+   "演",
+   "系",
+   "舊",
+   "갛",
+   "꿸",
+   "뭇",
+   "삐",
+   "샐",
+   "숴",
+   "쌈",
+   "웜",
+   "컹"
+  ]
+ },
+ "bpeTrainingSeconds": 62.26464512490202,
+ "meanChunkCharacters": 3.2412361836932897,
+ "rows": [
+  {
+   "name": "문자 단위",
+   "vocabulary": 1675,
+   "validationTokens": 280341,
+   "charactersPerToken": 1.0,
+   "restored": false
+  },
+  {
+   "name": "바이트",
+   "vocabulary": 257,
+   "validationTokens": 605378,
+   "charactersPerToken": 0.46308422175896713,
+   "restored": true,
+   "wholeCharacterShare": 0.19367073134471355,
+   "lengthShare": {
+    "0": 0.8063292686552864,
+    "1": 0.19367073134471355,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.0,
+    "6+": 0.0
+   },
+   "unusedInTraining": 75,
+   "under50InTraining": 14
+  },
+  {
+   "name": "BPE 512",
+   "vocabulary": 512,
+   "validationTokens": 298076,
+   "charactersPerToken": 0.9405017512312296,
+   "restored": true,
+   "wholeCharacterShare": 0.4925924931896563,
+   "lengthShare": {
+    "0": 0.3920510205450959,
+    "1": 0.5084777036728888,
+    "2": 0.09250325420362591,
+    "3": 0.005985050792415357,
+    "4": 0.0009829707859740468,
+    "5": 0.0,
+    "6+": 0.0
+   },
+   "unusedInTraining": 80,
+   "under50InTraining": 15
+  },
+  {
+   "name": "BPE 1024",
+   "vocabulary": 1024,
+   "validationTokens": 221437,
+   "charactersPerToken": 1.2660079390526424,
+   "restored": true,
+   "wholeCharacterShare": 0.7584956443593437,
+   "lengthShare": {
+    "0": 0.17849772169962563,
+    "1": 0.539394952063115,
+    "2": 0.23916057388783266,
+    "3": 0.03674634320371031,
+    "4": 0.004782398605472437,
+    "5": 0.001418010540243952,
+    "6+": 0.0
+   },
+   "unusedInTraining": 88,
+   "under50InTraining": 19
+  },
+  {
+   "name": "BPE 2048",
+   "vocabulary": 2048,
+   "validationTokens": 176006,
+   "charactersPerToken": 1.592792291171892,
+   "restored": true,
+   "wholeCharacterShare": 0.8925207095212663,
+   "lengthShare": {
+    "0": 0.07746894992216175,
+    "1": 0.4886310693953615,
+    "2": 0.2848084724384396,
+    "3": 0.12134813585900481,
+    "4": 0.021033373862254696,
+    "5": 0.004920286808404259,
+    "6+": 0.0017897117143733736
+   },
+   "unusedInTraining": 102,
+   "under50InTraining": 74
+  },
+  {
+   "name": "BPE 4096",
+   "vocabulary": 4096,
+   "validationTokens": 146626,
+   "charactersPerToken": 1.9119460395837027,
+   "restored": true,
+   "wholeCharacterShare": 0.9548442977370998,
+   "lengthShare": {
+    "0": 0.03044480515051901,
+    "1": 0.42253761270170365,
+    "2": 0.2776724455417184,
+    "3": 0.19660223971192012,
+    "4": 0.05191439444573268,
+    "5": 0.014131190921119037,
+    "6+": 0.006697311527287112
+   },
+   "unusedInTraining": 122,
+   "under50InTraining": 338
+  },
+  {
+   "name": "BPE 8192",
+   "vocabulary": 8192,
+   "validationTokens": 127429,
+   "charactersPerToken": 2.1999780269797298,
+   "restored": true,
+   "wholeCharacterShare": 0.9787018653524708,
+   "lengthShare": {
+    "0": 0.013897935320845333,
+    "1": 0.3584898257068642,
+    "2": 0.2569509295372325,
+    "3": 0.23578620251277183,
+    "4": 0.09181583470010751,
+    "5": 0.026791389715057012,
+    "6+": 0.016267882507121613
+   },
+   "unusedInTraining": 203,
+   "under50InTraining": 3635
+  }
+ ],
+ "chosen": 4096,
+ "samples": [
+  {
+   "text": "임베딩은 단어를 벡터로 바꿉니다.",
+   "byVocabulary": {
+    "512": [
+     "<ec 9e>",
+     "<84>",
+     "<eb b2>",
+     "<a0>",
+     "<eb>",
+     "<94>",
+     "<a9>",
+     "은",
+     "␣단",
+     "어",
+     "를",
+     "<20 eb b2>",
+     "<a1>",
+     "터",
+     "로",
+     "<20 eb b0>",
+     "<94>",
+     "<ea>",
+     "<bf>",
+     "<89>",
+     "니다",
+     "."
+    ],
+    "4096": [
+     "임",
+     "베",
+     "딩",
+     "은",
+     "␣단",
+     "어를",
+     "␣벡터",
+     "로",
+     "␣바꿉니다",
+     "."
+    ],
+    "8192": [
+     "임",
+     "베딩",
+     "은",
+     "␣단",
+     "어를",
+     "␣벡터",
+     "로",
+     "␣바꿉니다",
+     "."
+    ]
+   }
+  },
+  {
+   "text": "학습률을 낮추자 손실이 내려갔습니다.",
+   "byVocabulary": {
+    "512": [
+     "<ed 95>",
+     "<99>",
+     "습",
+     "<eb a5>",
+     "<a0>",
+     "을",
+     "<20 eb 82>",
+     "<ae>",
+     "<ec b6>",
+     "<94>",
+     "자",
+     "<20 ec 86>",
+     "<90>",
+     "<ec 8b>",
+     "<a4>",
+     "이",
+     "<20 eb 82>",
+     "<b4>",
+     "<eb a0>",
+     "<a4>",
+     "<ea b0>",
+     "<94>",
+     "습니다",
+     "."
+    ],
+    "4096": [
+     "학습",
+     "률",
+     "을",
+     "␣낮",
+     "추",
+     "자",
+     "␣손실",
+     "이",
+     "␣내려",
+     "<ea b0>",
+     "<94>",
+     "습니다",
+     "."
+    ],
+    "8192": [
+     "학습",
+     "률을",
+     "␣낮",
+     "추",
+     "자",
+     "␣손실이",
+     "␣내려",
+     "갔",
+     "습니다",
+     "."
+    ]
+   }
+  },
+  {
+   "text": "PostgreSQL의 MVCC",
+   "byVocabulary": {
+    "512": [
+     "P",
+     "o",
+     "st",
+     "g",
+     "re",
+     "S",
+     "Q",
+     "L",
+     "의",
+     "␣",
+     "M",
+     "V",
+     "C",
+     "C"
+    ],
+    "4096": [
+     "P",
+     "ostgreSQL",
+     "의",
+     "␣M",
+     "V",
+     "C",
+     "C"
+    ],
+    "8192": [
+     "PostgreSQL",
+     "의",
+     "␣M",
+     "V",
+     "C",
+     "C"
+    ]
+   }
+  },
+  {
+   "text": "뷁스러운 신조어",
+   "byVocabulary": {
+    "512": [
+     "<eb>",
+     "<b7>",
+     "<81>",
+     "스",
+     "러",
+     "<ec 9a>",
+     "<b4>",
+     "<20 ec 8b>",
+     "<a0>",
+     "<ec>",
+     "<a1 b0>",
+     "어"
+    ],
+    "4096": [
+     "<eb>",
+     "<b7>",
+     "<81>",
+     "스",
+     "러운",
+     "␣신",
+     "조",
+     "어"
+    ],
+    "8192": [
+     "<eb>",
+     "<b7>",
+     "<81>",
+     "스",
+     "러운",
+     "␣신",
+     "조",
+     "어"
+    ]
+   }
+  }
+ ],
+ "firstMerges": [
+  "<20 ec>",
+  "<20 eb>",
+  "<ec 9d>",
+  "<eb 8b>",
+  "<20 ea>",
+  "<ed 95>",
+  "다",
+  "<eb 8a>",
+  "이",
+  "는",
+  "<20 ed>",
+  "<ec 97>",
+  "<eb a1>",
+  "<ea b0>",
+  "<ea b3>",
+  "<ec a0>",
+  "로",
+  "니",
+  "<ec a7>",
+  "<eb a5>"
+ ],
+ "lastChosenMerges": [
+  "␣라벨",
+  "␣붙여",
+  "␣안전하게",
+  "␣유지보수",
+  "␣네이티브",
+  "␣책임을",
+  "ontext",
+  "␣정보를",
+  "␣충분히",
+  "ook"
+ ]
+}
