@@ -1,6 +1,9 @@
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { toPlainText } from "../src/corpus.ts";
+import { documentsIn, readCorpus, toPlainText } from "../src/corpus.ts";
 import { mulberry32 } from "../src/rng.ts";
 import { buildVocabulary, negativeSampler, skipGramPairs, train, Word2Vec } from "../src/word2vec.ts";
 import { josaStripper, segment, splitWords } from "../src/words.ts";
@@ -13,6 +16,19 @@ test("plain text keeps prose and drops markup, code, tables, and link lists", ()
     "| 표 | 값 |", "| --- | --- |", "", "### 다음 학습 (Next Learning)", "", "- [링크](/b.html)", "", "## 결론", "", "> 끝입니다.",
   ].join("\n");
   assert.equal(toPlainText(markdown), "임베딩은 벡터입니다.\ndot 구현\n끝입니다.");
+});
+
+test("the corpus ships with the repository", () => {
+  assert.equal(readCorpus().length, 434);
+});
+
+test("a folder of Markdown files becomes documents ordered by path", () => {
+  const folder = join(mkdtempSync(join(tmpdir(), "corpus-")), "notes");
+  mkdirSync(join(folder, "b"), { recursive: true });
+  writeFileSync(join(folder, "b", "one.md"), "# 제목\n\n**둘째** 글");
+  writeFileSync(join(folder, "a.md"), "첫째 글");
+  writeFileSync(join(folder, "skip.txt"), "제외");
+  assert.deepEqual(documentsIn(folder), [{ path: "notes/a.md", text: "첫째 글" }, { path: "notes/b/one.md", text: "둘째 글" }]);
 });
 
 test("words are lower-cased runs of Hangul or Latin letters", () => {

@@ -2,7 +2,7 @@ import json
 import random
 from dataclasses import dataclass
 
-from .results import DATA
+from .results import CORPUS
 
 
 @dataclass(frozen=True)
@@ -20,7 +20,7 @@ class Split:
 
 
 def read_documents() -> list[Document]:
-    with open(DATA / "corpus.jsonl", encoding="utf-8") as file:
+    with open(CORPUS, encoding="utf-8") as file:
         return [Document(**json.loads(line)) for line in file]
 
 

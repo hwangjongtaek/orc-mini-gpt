@@ -1,10 +1,8 @@
-import { execFileSync } from "node:child_process";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { basename, join, resolve } from "node:path";
 import { REPO } from "./results.ts";
 
-export const WIKI_COMMIT = "90f50dd";
-export const CORPUS_FILE = resolve(REPO, "data/corpus.jsonl");
+export const CORPUS_FILE = resolve(REPO, "corpus/documents.jsonl");
 
 export interface Document {
   path: string;
@@ -55,13 +53,20 @@ export function readCorpus(): Document[] {
   return readFileSync(CORPUS_FILE, "utf8").trimEnd().split("\n").map((line) => JSON.parse(line) as Document);
 }
 
+export function documentsIn(folder: string): Document[] {
+  const root = resolve(folder);
+  return readdirSync(root, { recursive: true, encoding: "utf8" })
+    .filter((file) => file.endsWith(".md"))
+    .map((file) => ({ file, path: join(basename(root), file) }))
+    .sort((a, b) => (a.path < b.path ? -1 : 1))
+    .map(({ file, path }) => ({ path, text: toPlainText(readFileSync(join(root, file), "utf8")) }));
+}
+
 function main(): void {
-  const wiki = process.argv[2] ?? process.env.WIKI_DIR;
-  if (!wiki) throw new Error("usage: npm run corpus -- <path to a clone of orchwang.github.io>");
-  const git = (...args: string[]) => execFileSync("git", ["-C", wiki, ...args], { encoding: "utf8", maxBuffer: 1 << 28 });
-  const paths = git("ls-tree", "-r", "-z", "--name-only", WIKI_COMMIT, "_posts").split("\0").filter((p) => p.endsWith(".md"));
-  const documents = paths.sort().map((path) => ({ path, text: toPlainText(git("show", `${WIKI_COMMIT}:${path}`)) }));
-  mkdirSync(resolve(REPO, "data"), { recursive: true });
+  const folder = process.argv[2];
+  if (!folder) throw new Error("usage: npm run corpus -- <folder of Markdown files>");
+  const documents = documentsIn(folder);
+  if (documents.length === 0) throw new Error(`no Markdown files in ${folder}`);
   writeFileSync(CORPUS_FILE, documents.map((d) => JSON.stringify(d)).join("\n") + "\n");
   const characters = documents.reduce((sum, d) => sum + d.text.length, 0);
   console.log(`${documents.length} documents, ${characters.toLocaleString("en-US")} characters`);
