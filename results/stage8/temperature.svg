@@ -1,0 +1,38 @@
+<svg role="img" aria-label="temperature가 0에서 1.5로 오르면 반복된 4토큰 비율은 48.9%에서 0.0%로, 학습 글에 있는 단어의 비율은 96.4%에서 66.1%로 바뀐다." viewBox="0 0 640 360" width="640" xmlns="http://www.w3.org/2000/svg">
+  <title>temperature에 따른 반복과 단어 품질</title>
+  <text x="320.0" y="20.0" font-size="13" fill="currentColor" text-anchor="middle" font-weight="700">temperature에 따른 반복과 단어 품질</text>
+  <line x1="58" y1="306.0" x2="622" y2="306.0" stroke="currentColor" stroke-width="1" opacity="0.15"/>
+  <text x="50.0" y="310.0" font-size="13" fill="currentColor" text-anchor="end">0</text>
+  <line x1="58" y1="248.4" x2="622" y2="248.4" stroke="currentColor" stroke-width="1" opacity="0.15"/>
+  <text x="50.0" y="252.4" font-size="13" fill="currentColor" text-anchor="end">25</text>
+  <line x1="58" y1="190.8" x2="622" y2="190.8" stroke="currentColor" stroke-width="1" opacity="0.15"/>
+  <text x="50.0" y="194.8" font-size="13" fill="currentColor" text-anchor="end">50</text>
+  <line x1="58" y1="133.1" x2="622" y2="133.1" stroke="currentColor" stroke-width="1" opacity="0.15"/>
+  <text x="50.0" y="137.1" font-size="13" fill="currentColor" text-anchor="end">75</text>
+  <line x1="58" y1="75.5" x2="622" y2="75.5" stroke="currentColor" stroke-width="1" opacity="0.15"/>
+  <text x="50.0" y="79.5" font-size="13" fill="currentColor" text-anchor="end">100</text>
+  <text x="58.0" y="326.0" font-size="13" fill="currentColor" text-anchor="middle">0</text>
+  <text x="170.8" y="326.0" font-size="13" fill="currentColor" text-anchor="middle">0.3</text>
+  <text x="321.2" y="326.0" font-size="13" fill="currentColor" text-anchor="middle">0.7</text>
+  <text x="434.0" y="326.0" font-size="13" fill="currentColor" text-anchor="middle">1</text>
+  <text x="622.0" y="326.0" font-size="13" fill="currentColor" text-anchor="middle">1.5</text>
+  <line x1="58" y1="306" x2="622" y2="306" stroke="currentColor" stroke-width="1.5"/>
+  <text x="340.0" y="350.0" font-size="13" fill="currentColor" text-anchor="middle">temperature (0은 greedy)</text>
+  <text x="8.0" y="54.0" font-size="13" fill="currentColor" >비율(%)</text>
+  <line x1="148.0" y1="40" x2="174.0" y2="40" stroke="var(--accent-color)" stroke-width="2.2"/>
+  <text x="180.0" y="44.0" font-size="13" fill="currentColor" >반복된 4토큰</text>
+  <polyline points="58.0,193.4 170.8,257.2 321.2,304.2 434.0,305.7 622.0,306.0" fill="none" stroke="var(--accent-color)" stroke-width="2.2" stroke-linejoin="round"/>
+  <circle cx="58.0" cy="193.4" r="4" fill="var(--accent-color)"/>
+  <circle cx="170.8" cy="257.2" r="4" fill="var(--accent-color)"/>
+  <circle cx="321.2" cy="304.2" r="4" fill="var(--accent-color)"/>
+  <circle cx="434.0" cy="305.7" r="4" fill="var(--accent-color)"/>
+  <circle cx="622.0" cy="306.0" r="4" fill="var(--accent-color)"/>
+  <line x1="385.0" y1="40" x2="411.0" y2="40" stroke="var(--lore-arcane)" stroke-width="2.2" stroke-dasharray="7 4"/>
+  <text x="417.0" y="44.0" font-size="13" fill="currentColor" >학습 글에 있는 단어</text>
+  <polyline points="58.0,83.8 170.8,97.7 321.2,121.8 434.0,135.5 622.0,153.7" fill="none" stroke="var(--lore-arcane)" stroke-width="2.2" stroke-dasharray="7 4" stroke-linejoin="round"/>
+  <circle cx="58.0" cy="83.8" r="4" fill="var(--lore-arcane)"/>
+  <circle cx="170.8" cy="97.7" r="4" fill="var(--lore-arcane)"/>
+  <circle cx="321.2" cy="121.8" r="4" fill="var(--lore-arcane)"/>
+  <circle cx="434.0" cy="135.5" r="4" fill="var(--lore-arcane)"/>
+  <circle cx="622.0" cy="153.7" r="4" fill="var(--lore-arcane)"/>
+</svg>

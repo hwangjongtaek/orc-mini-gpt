@@ -48,7 +48,7 @@ uv run python -m minigpt.train dropout --steps 9000 --dropout 0.2 --output stage
 uv run python -m minigpt.train quarter --steps 9000 --data-share 0.25 --output stage7/quarter.json
 uv run python -m minigpt.train small --steps 9000 --layers 2 --width 128 --output stage7/small.json
 uv run python -m minigpt.stage7        # 최저점과 마지막 체크포인트 비교
-uv run python -m minigpt.stage8        # 생성 설정 비교
+uv run python -m minigpt.stage8        # 생성 설정 비교 (stage8 main은 기준 모델로 비교)
 
 cd ../ts
 npm run report                         # results/의 JSON으로 표와 그래프 생성
