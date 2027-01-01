@@ -1,8 +1,12 @@
 export type Vector = readonly number[];
 export type Matrix = readonly Vector[];
 
-export function dot(a: Vector, b: Vector): number {
+function requireEqualDimensions(a: Vector, b: Vector): void {
   if (a.length !== b.length) throw new RangeError(`dimension mismatch: ${a.length} vs ${b.length}`);
+}
+
+export function dot(a: Vector, b: Vector): number {
+  requireEqualDimensions(a, b);
   let sum = 0;
   for (let i = 0; i < a.length; i++) sum += a[i] * b[i];
   return sum;
@@ -19,7 +23,13 @@ export function cosine(a: Vector, b: Vector): number {
 }
 
 export function euclidean(a: Vector, b: Vector): number {
-  return norm(a.map((x, i) => x - b[i]));
+  requireEqualDimensions(a, b);
+  let squared = 0;
+  for (let i = 0; i < a.length; i++) {
+    const difference = a[i] - b[i];
+    squared += difference * difference;
+  }
+  return Math.sqrt(squared);
 }
 
 export function matVec(m: Matrix, v: Vector): number[] {

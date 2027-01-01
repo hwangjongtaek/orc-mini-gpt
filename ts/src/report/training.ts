@@ -1,5 +1,6 @@
 import { attentionHeatmap, lineChart, literalCell, table } from "../chart.ts";
 import { readResult, writeResult } from "../results.ts";
+import { tokenMatchHeading, tokenMatchShare, type TokenMatch } from "./token-match.ts";
 
 interface Point { step: number; train: number; validation: number; batchMean?: number }
 interface Segment { fromStep: number; toStep: number; stepSeconds: number; evaluationSeconds: number; totalSeconds: number; startLoad: number; endLoad: number }
@@ -14,7 +15,11 @@ interface Reload {
   wrongHeads: { heads: number; validationLoss: number }[];
   attention: { tokens: string[]; weights: number[][][][] };
 }
-interface Checkpoints { prompts: string[]; rows: { name: string; step: number; copied10: number; samples: string[] }[] }
+interface Checkpoints {
+  prompts: string[];
+  tokenMatchLength?: number;
+  rows: (TokenMatch & { name: string; step: number; samples: string[] })[];
+}
 
 const count = (n: number) => n.toLocaleString("en-US");
 const minutes = (seconds: number) => (seconds / 60).toFixed(1);
@@ -86,9 +91,9 @@ export function stage7(): void {
   ));
   writeResult("stage7/history.md", table(["스텝", "학습 손실", "검증 손실", "차이"],
     main.history.filter((p, i) => i % 4 === 0 || p.step === low.step).map((p) => [count(p.step), p.train.toFixed(3), p.validation.toFixed(3), (p.validation - p.train).toFixed(3)])));
-  const { prompts, rows } = readResult<Checkpoints>("stage7/checkpoints.json");
+  const { prompts, rows, tokenMatchLength } = readResult<Checkpoints>("stage7/checkpoints.json");
   writeResult("stage7/checkpoints.md", table(["체크포인트", "스텝", "프롬프트", "이어 쓴 글 (시드 1)"], prompts.slice(0, 3).flatMap((prompt, i) =>
     rows.map((row) => [row.name === "best" ? "검증 손실 최저" : "마지막", count(row.step), prompt, literalCell(row.samples[i], 170)]))));
-  writeResult("stage7/copied.md", table(["체크포인트", "스텝", "학습 글과 같은 10토큰"],
-    rows.map((row) => [row.name === "best" ? "검증 손실 최저" : "마지막", count(row.step), `${(row.copied10 * 100).toFixed(2)}%`])));
+  writeResult("stage7/copied.md", table(["체크포인트", "스텝", tokenMatchHeading(tokenMatchLength)],
+    rows.map((row) => [row.name === "best" ? "검증 손실 최저" : "마지막", count(row.step), `${(tokenMatchShare(row) * 100).toFixed(2)}%`])));
 }

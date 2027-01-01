@@ -1,14 +1,16 @@
+import statistics
 import sys
+from collections.abc import Sequence
 from pathlib import Path
 
 import torch
 
-from .corpus import read_documents, split_by_document
+from .dataset import load_dataset
 from .generate import generate
 from .results import CHECKPOINTS, environment, write_result
 from .sampling import Sampling
-from .text_metrics import ngrams, repeated_share, share_found, variety
-from .train import fixed_windows, load, load_tokens
+from .text_metrics import ngrams, repeated_share, share_found, token_documents, variety, within_document_match
+from .train import fixed_windows, load
 
 PROMPTS = ["이 글에서는", "파이썬의 GIL은", "데이터 파이프라인", "에이전트가", "간달프는", "The model"]
 SEEDS = [1, 2, 3, 4, 5]
@@ -28,23 +30,30 @@ SETTINGS = {
 
 
 def main(checkpoint: Path, output: str) -> None:
-    run = load(checkpoint)
+    dataset = load_dataset()
+    run = load(checkpoint, dataset.identity)
     tokenizer, model = run.tokenizer, run.model.eval()
-    split = split_by_document(read_documents())
-    known_words = {w for d in split.train for w in d.text.split()}
-    known_sequences = set(ngrams(load_tokens("train").tolist(), COPY))
-    validation = split.validation
-    real = [ids for d in validation if len(ids := tokenizer.encode(d.text)[:TOKENS]) == TOKENS]
+    end_id = tokenizer.end_id
+    prefix = dataset.training_prefix(run.config.data_share).tolist()
+    documents = list(token_documents(prefix, end_id))
+    known_words: set[str] = set()
+    known_sequences: set[tuple[int, ...]] = set()
+    for i, ids in enumerate(documents):
+        words = tokenizer.decode(ids).split()
+        if i == len(documents) - 1 and prefix[-1] != end_id:
+            words = words[:-1]
+        known_words.update(words)
+        known_sequences.update(ngrams(ids, COPY))
+    real = [ids[:TOKENS] for ids in token_documents(dataset.validation.tolist(), end_id) if len(ids) >= TOKENS]
 
-    def measure(texts: list[list[int]]) -> dict:
-        def mean(values):
-            values = list(values)
-            return sum(values) / len(values)
-
+    def measure(texts: Sequence[Sequence[int]]) -> dict:
         return {
-            "repeated4": mean(repeated_share(ids) for ids in texts),
-            "knownWords": mean(share_found(tokenizer.decode(ids).split()[1:-1], known_words) for ids in texts),
-            "copied10": mean(share_found(ngrams(ids, COPY), known_sequences) for ids in texts),
+            "repeated4": statistics.mean(repeated_share(ids) for ids in texts),
+            "knownWords": statistics.mean(
+                share_found([w for part in token_documents(ids, end_id) for w in tokenizer.decode(part).split()[1:-1]], known_words)
+                for ids in texts
+            ),
+            "withinDocumentTokenMatch10": statistics.mean(within_document_match(ids, end_id, COPY, known_sequences) for ids in texts),
         }
 
     rows = []
@@ -62,12 +71,12 @@ def main(checkpoint: Path, output: str) -> None:
         print({k: v for k, v in rows[-1].items() if k != "samples"}, flush=True)
 
     with torch.no_grad():
-        windows = fixed_windows(load_tokens("validation"), model.config.context, 200)[:, :-1]
+        windows = fixed_windows(dataset.validation, model.config.context, 200)[:, :-1]
         beyond_40 = 1 - model(windows).softmax(-1).topk(40).values.sum(-1).mean().item()
 
     write_result(output, {
         "environment": environment(), "checkpoint": f"{checkpoint.parent.name}/{checkpoint.name}", "step": run.step,
-        "validationLoss": min(h["validation"] for h in run.history), "prompts": PROMPTS, "seeds": SEEDS, "tokens": TOKENS, "copyLength": COPY,
+        "validationLoss": min(h["validation"] for h in run.history), "prompts": PROMPTS, "seeds": SEEDS, "tokens": TOKENS, "tokenMatchLength": COPY,
         "probabilityBeyondTop40": beyond_40,
         "validationText": {**measure(real), "texts": len(real)}, "rows": rows,
     })

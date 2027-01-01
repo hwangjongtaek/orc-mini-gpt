@@ -1,9 +1,11 @@
 import time
+from collections.abc import Iterator
 
 import numpy as np
 
 from .corpus import overlap_with_training, read_documents, split_by_document
-from .results import DATA, environment, write_result
+from .dataset import write_dataset
+from .results import environment, write_result
 from .tokenizer import CHUNK, BpeTokenizer, CharTokenizer
 
 SIZES = [257, 512, 1024, 2048, 4096, 8192]
@@ -12,7 +14,7 @@ SAMPLES = ["임베딩은 단어를 벡터로 바꿉니다.", "학습률을 낮�
 
 
 def main() -> None:
-    documents = read_documents()
+    documents, corpus_digest = read_documents()
     split = split_by_document(documents)
     train_text = [d.text for d in split.train]
     validation_text = [d.text for d in split.validation]
@@ -45,13 +47,13 @@ def main() -> None:
         })
 
     chosen = full.truncated(CHOSEN)
-    DATA.mkdir(exist_ok=True)
+    streams = {}
     counts = {}
     for name, texts in (("train", train_text), ("validation", validation_text)):
-        ids = np.array([i for t in texts for i in [*chosen.encode(t), chosen.end_id]], dtype=np.uint16)
-        ids.tofile(DATA / f"{name}.bin")
+        ids = np.fromiter(_document_ids(chosen, texts), dtype=np.uint16)
+        streams[name] = ids
         counts[name] = {"documents": len(texts), "characters": sum(map(len, texts)), "tokens": len(ids)}
-    np.save(DATA / "merges.npy", np.array(chosen.merges, dtype=np.uint16))
+    write_dataset(corpus_digest, streams["train"], streams["validation"], chosen)
 
     overlap = overlap_with_training(split)
     write_result("stage4/results.json", {
@@ -70,9 +72,15 @@ def main() -> None:
         "rows": rows,
         "chosen": CHOSEN,
         "samples": [{"text": s, "byVocabulary": {str(n): [_show(full.bytes[i]) for i in full.truncated(n).encode(s)] for n in (512, 4096, 8192)}} for s in SAMPLES],
-        "firstMerges": [_show(full.bytes[256 + i]) for i in range(20)],
-        "lastChosenMerges": [_show(full.bytes[CHOSEN - 2 - i]) for i in range(10)],
+        "firstMerges": [_show(full.bytes[i]) for i in range(256, min(full.end_id, 276))],
+        "lastChosenMerges": [_show(chosen.bytes[i]) for i in range(chosen.end_id - 1, max(255, chosen.end_id - 11), -1)],
     })
+
+
+def _document_ids(tokenizer: BpeTokenizer, texts: list[str]) -> Iterator[int]:
+    for text in texts:
+        yield from tokenizer.encode(text)
+        yield tokenizer.end_id
 
 
 def _is_text(token: bytes) -> bool:

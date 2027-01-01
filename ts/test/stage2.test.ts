@@ -64,6 +64,14 @@ test("the hand-derived gradient matches finite differences, also when a negative
   }
 });
 
+test("training with one word requires zero negative samples", () => {
+  const sentences = [["word", "word"]];
+  const vocabulary = buildVocabulary(sentences, 1);
+  const config = { dimensions: 2, window: 1, negatives: 1, learningRate: 0.05, epochs: 1, minCount: 1, subsample: 1, shuffle: "never" as const, seed: 1 };
+  assert.throws(() => train(sentences, vocabulary, config), RangeError);
+  assert.equal(train(sentences, vocabulary, { ...config, negatives: 0 }).pairs, 2);
+});
+
 test("training lowers the loss and puts words that share contexts together", () => {
   const rng = mulberry32(5);
   const pick = (words: string[]) => words[Math.floor(rng() * words.length)];

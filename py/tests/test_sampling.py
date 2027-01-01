@@ -2,7 +2,8 @@ import pytest
 import torch
 
 from minigpt.sampling import Sampling
-from minigpt.text_metrics import repeated_share, share_found, variety
+from minigpt.text_metrics import ngrams, repeated_share, share_found, token_documents, variety, within_document_match
+from minigpt.tokenizer import BpeTokenizer
 
 LOGITS = torch.tensor([0.5, 0.3, 0.15, 0.05])[[2, 0, 3, 1]].log()
 
@@ -44,3 +45,25 @@ def test_text_metrics():
     assert variety([[1, 2, 3], [1, 2, 3]]) == 0
     assert variety([[1, 2, 3], [4, 5, 6]]) == 1
     assert share_found(["a", "b"], {"a"}) == 0.5
+
+
+def test_overlap_excludes_document_boundaries():
+    end_id = 256
+    left, right = list(range(10)), list(range(10, 20))
+    corpus = [*left, end_id, *right, end_id]
+    known = {gram for doc in token_documents(corpus, end_id) for gram in ngrams(doc, 10)}
+
+    assert within_document_match(left[-5:] + right[:5], end_id, 10, known) == 0
+    assert within_document_match(left[-5:] + [end_id] + right[:4], end_id, 10, known) == 0
+    assert within_document_match(corpus, end_id, 10, known) == 1
+
+
+def test_overlap_requires_same_tokens_not_just_same_text():
+    tokenizer = BpeTokenizer([(ord("a"), ord("b"))])
+    merged = tokenizer.encode("ab" * 10)
+    unmerged = [ord(c) for c in "ab" * 10]
+    assert tokenizer.decode(merged) == tokenizer.decode(unmerged)
+
+    known = set(ngrams(merged, 10))
+    assert within_document_match(merged, tokenizer.end_id, 10, known) == 1
+    assert within_document_match(unmerged, tokenizer.end_id, 10, known) == 0

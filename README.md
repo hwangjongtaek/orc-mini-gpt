@@ -37,7 +37,7 @@ npm run stage2                         # 설정 이름을 붙이면 그 실험�
 npm run stage3
 
 cd ../py
-uv run python -m minigpt.stage4        # 토크나이저, data/*.bin
+uv run python -m minigpt.stage4        # 토큰 파일, BPE 병합표, data/manifest.json 생성
 uv run python -m minigpt.stage5        # 학습 전 모델 검사
 uv run python -m minigpt.sizing        # 모델 크기별 스텝 시간
 uv run python -m minigpt.train main --steps 9000 --output stage6/main.json
@@ -52,7 +52,17 @@ cd ../ts
 npm run report                         # results/의 JSON으로 표와 그래프 생성
 ```
 
-학습은 `--max-seconds`(기본 1,300초)를 넘으면 `checkpoints/<이름>/last.pt`에 저장하고 멈춥니다. 같은 명령을 다시 실행하면 이어서 학습합니다.
+`--max-seconds`는 소프트 제한입니다. 기본값은 1,300초입니다. 학습기는 평가를 마친 뒤에만 경과 시간을 확인하므로 제한을 넘길 수 있습니다. 중단할 때는 `checkpoints/<이름>/last.pt`에 저장합니다. 같은 명령을 다시 실행하면 이어서 학습합니다.
+
+4단계는 실제로 읽은 코퍼스와 생성한 토큰·병합 파일의 해시를 `data/manifest.json`에 함께 기록합니다. 새 학습도 이 파일을 검증합니다. 코퍼스를 바꿨거나 토큰 파일이 오래돼 매니페스트가 없다면 `minigpt.stage4`를 다시 실행하세요.
+
+학습 재개와 6~8단계 평가는 검증된 데이터 묶음을 체크포인트에 기록한 입력과 한 번 더 비교합니다. 데이터가 달라졌다면 원본 데이터로 되돌리거나 새 이름으로 학습하세요. 입력 기록이 없는 예전 체크포인트는 `minigpt.train.load`로 불러와 생성에 쓸 수 있지만, 학습 재개나 평가에는 쓸 수 없습니다. 새 실행을 평가하려면 `minigpt.stage6`, `minigpt.stage7`, `minigpt.stage8`에 새 실행 이름을 넘기세요.
+
+`--data-share 0.25`는 학습 토큰 스트림 앞 25%를 씁니다. 마지막 문서가 중간에서 잘릴 수 있습니다. 고정 길이 손실 평가에서는 문맥 길이보다 짧은 마지막 구간을 제외합니다.
+
+새 7~8단계 보고서의 `withinDocumentTokenMatch10`은 문서 끝 토큰을 포함하지 않는 10토큰 창 중, 실제로 사용한 학습 토큰에 한 문서 안에서 나타난 창의 비율입니다. 출력별 비율을 평균합니다. 눈에 같은 문자열도 토큰화가 다르면 일치하지 않으며, 표절을 판별하는 지표가 아닙니다. 저장소의 과거 `copied10` 결과는 문서 끝을 가로지를 수 있는 연결 토큰 스트림을 기준으로 계산했습니다.
+
+새 8단계 보고서의 `knownWords`는 디코딩한 문자열을 공백으로 나눈 뒤, 학습 토큰에서 본 단어의 비율을 셉니다. 생성과 검증 모두 문서 끝 토큰에서 구간을 나누고, 잘렸을 수 있는 양끝의 첫 항목과 마지막 항목을 제외합니다. 학습 토큰이 문서 중간에서 끝나면 그 문서의 마지막 항목도 학습 단어 집합에서 뺍니다.
 
 ## 코퍼스
 
@@ -63,7 +73,11 @@ npm run report                         # results/의 JSON으로 표와 그래프
 ```bash
 cd ts
 npm run corpus -- <Markdown 폴더>
+cd ../py
+uv run python -m minigpt.stage4
 ```
+
+토큰화한 새 코퍼스로 실험할 때는 기존 체크포인트 이름을 재사용하지 마세요.
 
 ## 라이선스
 

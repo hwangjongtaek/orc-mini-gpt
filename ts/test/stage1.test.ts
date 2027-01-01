@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { EmbeddingTable, oneHotTable } from "../src/embedding.ts";
-import { cosine, dot, matVec, norm, transpose } from "../src/vector.ts";
+import { cosine, dot, euclidean, matVec, norm, transpose } from "../src/vector.ts";
 
 test("vector operations match hand calculations", () => {
   assert.equal(dot([1, 2, 3], [4, 5, 6]), 32);
   assert.equal(norm([3, 4]), 5);
+  assert.equal(euclidean([1, 2], [4, 6]), 5);
   assert.deepEqual(matVec([[1, 2], [3, 4], [5, 6]], [10, 1]), [12, 34, 56]);
   assert.deepEqual(transpose([[1, 2, 3], [4, 5, 6]]), [[1, 4], [2, 5], [3, 6]]);
 });
@@ -19,6 +20,8 @@ test("cosine similarity ignores length and keeps direction", () => {
 
 test("invalid input is rejected instead of returning NaN", () => {
   assert.throws(() => dot([1, 2], [1]), RangeError);
+  assert.throws(() => euclidean([1, 2], [1]), RangeError);
+  assert.throws(() => euclidean([1], [1, 2]), RangeError);
   assert.throws(() => cosine([0, 0], [1, 1]), RangeError);
 });
 

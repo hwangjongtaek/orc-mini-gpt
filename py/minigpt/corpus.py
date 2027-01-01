@@ -1,6 +1,7 @@
 import json
 import random
 from dataclasses import dataclass
+from hashlib import sha256
 
 from .results import CORPUS
 
@@ -19,9 +20,14 @@ class Split:
     removed_characters: int
 
 
-def read_documents() -> list[Document]:
-    with open(CORPUS, encoding="utf-8") as file:
-        return [Document(**json.loads(line)) for line in file]
+def read_documents() -> tuple[list[Document], str]:
+    digest = sha256()
+    documents = []
+    with CORPUS.open("rb") as file:
+        for line in file:
+            digest.update(line)
+            documents.append(Document(**json.loads(line)))
+    return documents, digest.hexdigest()
 
 
 def shingles(text: str, size: int = 8) -> set[tuple[str, ...]]:

@@ -110,6 +110,9 @@ export interface LossPoint {
 }
 
 export function train(sentences: readonly string[][], vocabulary: Vocabulary, config: Config, logPoints = 100) {
+  if (config.negatives > 0 && vocabulary.words.length < 2) {
+    throw new RangeError("negative sampling requires at least two vocabulary words");
+  }
   const rng = mulberry32(config.seed);
   const model = new Word2Vec(vocabulary.words.length, config.dimensions, rng);
   const before = model.table(vocabulary.words);

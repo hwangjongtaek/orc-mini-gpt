@@ -4,16 +4,17 @@ from dataclasses import asdict
 import torch
 from torch.nn import functional as F
 
+from .dataset import load_token_data
 from .model import CausalSelfAttention, MiniGpt, ModelConfig, single_head_attention
 from .results import environment, write_result
-from .train import fixed_windows, load_tokenizer, load_tokens
+from .train import fixed_windows
 
 SENTENCE = "어텐션은 앞 토큰을 보고 다음 토큰을 예측합니다."
 
 
 def main() -> None:
-    tokenizer = load_tokenizer()
-    windows = fixed_windows(load_tokens("validation"), 128, 64)
+    tokenizer, validation = load_token_data("validation")
+    windows = fixed_windows(validation, 128, 64)
     x, y = windows[:, :-1], windows[:, 1:]
     config = ModelConfig(tokenizer.vocab_size)
     uniform = math.log(config.vocab_size)

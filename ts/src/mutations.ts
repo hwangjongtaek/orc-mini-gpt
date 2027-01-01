@@ -6,7 +6,7 @@ import type { Value } from "./autodiff.ts";
 import { checkExpression, EXPRESSIONS } from "./autodiff-check.ts";
 
 const MUTATIONS = [
-  { name: "기울기를 더하지 않고 덮어씀", from: /this\.grad \+= grad/g, to: "this.grad = grad" },
+  { name: "기울기를 더하지 않고 덮어씀", from: /this\.#pending \+= grad/g, to: "this.#pending = grad" },
   { name: "위상 정렬을 뒤집지 않음", from: /\.topologicalOrder\(\)\.reverse\(\)/, to: ".topologicalOrder()" },
   { name: "tanh 미분에 출력 대신 입력을 사용", from: /1 - out \* out/, to: "1 - this.data * this.data" },
 ];

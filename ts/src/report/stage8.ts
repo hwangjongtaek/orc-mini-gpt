@@ -1,18 +1,22 @@
 import { lineChart, literalCell, table } from "../chart.ts";
 import { readResult, writeResult } from "../results.ts";
+import { tokenMatchHeading, tokenMatchShare, type TokenMatch } from "./token-match.ts";
 
-interface Metrics { repeated4: number; knownWords: number; copied10: number }
-interface Row extends Metrics {
+type Metrics = TokenMatch & { repeated4: number; knownWords: number };
+type Row = Metrics & {
   name: string; sampling: { temperature: number }; candidatesForFirstToken: Record<string, number>;
   variety: number; loops: number; texts: number; samples: Record<string, string[]>;
+};
+interface Stage8 {
+  prompts: string[]; seeds: number[]; tokenMatchLength?: number;
+  validationText: Metrics & { texts: number }; rows: Row[];
 }
-interface Stage8 { prompts: string[]; seeds: number[]; validationText: Metrics & { texts: number }; rows: Row[] }
 
 const percent = (x: number) => `${(x * 100).toFixed(1)}%`;
 export function stage8(): void {
   const r = readResult<Stage8>("stage8/results.json");
-  const metrics = (m: Metrics) => [percent(m.repeated4), percent(m.knownWords), percent(m.copied10)];
-  writeResult("stage8/metrics.md", table(["설정", "반복된 4토큰", "학습 글에 있는 단어", "학습 글과 같은 10토큰", "시드 사이 다양성", "반복 루프"], [
+  const metrics = (m: Metrics) => [percent(m.repeated4), percent(m.knownWords), percent(tokenMatchShare(m))];
+  writeResult("stage8/metrics.md", table(["설정", "반복된 4토큰", "학습 글에 있는 어형", tokenMatchHeading(r.tokenMatchLength), "시드 사이 다양성", "반복 루프"], [
     ...r.rows.map((row) => [row.name, ...metrics(row), row.variety.toFixed(3), `${row.loops}/${row.texts}`]),
     ["검증 문서 (사람 글)", ...metrics(r.validationText), "-", "-"],
   ]));

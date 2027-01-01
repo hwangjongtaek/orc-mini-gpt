@@ -5,13 +5,13 @@ import time
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-import numpy as np
 import torch
 from torch import Tensor
 
+from .dataset import Dataset, DatasetIdentity, load_dataset, require_dataset
 from .generate import generate, temperature_picker
 from .model import MiniGpt, ModelConfig
-from .results import CHECKPOINTS, DATA, environment, write_result
+from .results import CHECKPOINTS, environment, write_result
 from .tokenizer import BpeTokenizer
 
 PROMPT = "이 글에서는"
@@ -39,18 +39,11 @@ class Run:
     config: TrainConfig
     tokenizer: BpeTokenizer
     batches: torch.Generator
+    dataset_identity: DatasetIdentity | None = None
     step: int = 0
     history: list[dict] = field(default_factory=list)
     samples: list[dict] = field(default_factory=list)
     segments: list[dict] = field(default_factory=list)
-
-
-def load_tokens(name: str) -> Tensor:
-    return torch.from_numpy(np.fromfile(DATA / f"{name}.bin", dtype=np.uint16).astype(np.int64))
-
-
-def load_tokenizer() -> BpeTokenizer:
-    return BpeTokenizer(map(tuple, np.load(DATA / "merges.npy").tolist()))
 
 
 def learning_rate(step: int, config: TrainConfig) -> float:
@@ -67,7 +60,7 @@ def sample_batch(tokens: Tensor, batch: int, context: int, generator: torch.Gene
 
 
 def fixed_windows(tokens: Tensor, context: int, count: int | None = None) -> Tensor:
-    """Non-overlapping windows. With `count`, that many windows spread evenly over the tokens."""
+    """Non-overlapping target windows. Excludes the first token and any incomplete tail."""
     windows = tokens[: (len(tokens) - 1) // context * context + 1].unfold(0, context + 1, context)
     return windows if count is None else windows[torch.linspace(0, len(windows) - 1, count).long()]
 
@@ -81,13 +74,15 @@ def mean_loss(model: MiniGpt, windows: Tensor, batch: int = 64) -> float:
     return total / len(windows)
 
 
-def start(model_config: ModelConfig, config: TrainConfig, tokenizer: BpeTokenizer) -> Run:
+def start(
+    model_config: ModelConfig, config: TrainConfig, tokenizer: BpeTokenizer, *, dataset_identity: DatasetIdentity | None = None
+) -> Run:
     torch.manual_seed(config.seed)
     model = MiniGpt(model_config)
     decayed = [p for p in model.parameters() if p.dim() > 1]
     others = [p for p in model.parameters() if p.dim() <= 1]
     optimizer = torch.optim.AdamW([{"params": decayed, "weight_decay": config.weight_decay}, {"params": others, "weight_decay": 0.0}], lr=config.learning_rate, betas=(0.9, 0.95))
-    return Run(model, optimizer, config, tokenizer, torch.Generator().manual_seed(config.seed))
+    return Run(model, optimizer, config, tokenizer, torch.Generator().manual_seed(config.seed), dataset_identity)
 
 
 def save(run: Run, path: Path) -> None:
@@ -95,6 +90,7 @@ def save(run: Run, path: Path) -> None:
     temporary = path.with_suffix(".tmp")
     torch.save({
         "model_config": asdict(run.model.config), "train_config": asdict(run.config), "merges": run.tokenizer.merges,
+        "dataset_identity": asdict(run.dataset_identity) if run.dataset_identity is not None else None,
         "model": run.model.state_dict(), "optimizer": run.optimizer.state_dict(),
         "batches": run.batches.get_state(), "random": torch.get_rng_state(),
         "step": run.step, "history": run.history, "samples": run.samples, "segments": run.segments,
@@ -102,9 +98,17 @@ def save(run: Run, path: Path) -> None:
     os.replace(temporary, path)
 
 
-def load(path: Path) -> Run:
+def load(path: Path, expected: DatasetIdentity | None = None) -> Run:
+    """Load a self-contained checkpoint. Require matching inputs when mixing in external data."""
     saved = torch.load(path, weights_only=True)
-    run = start(ModelConfig(**saved["model_config"]), TrainConfig(**saved["train_config"]), BpeTokenizer(saved["merges"]))
+    raw_identity = saved.get("dataset_identity")
+    identity = DatasetIdentity(**raw_identity) if raw_identity is not None else None
+    if expected is not None:
+        require_dataset(identity, expected)
+    run = start(
+        ModelConfig(**saved["model_config"]), TrainConfig(**saved["train_config"]),
+        BpeTokenizer(saved["merges"]), dataset_identity=identity,
+    )
     run.model.load_state_dict(saved["model"])
     run.optimizer.load_state_dict(saved["optimizer"])
     run.batches.set_state(saved["batches"])
@@ -126,11 +130,14 @@ def train_step(run: Run, tokens: Tensor) -> float:
     return loss.item()
 
 
-def train(run: Run, folder: Path, train_tokens: Tensor, validation_tokens: Tensor, max_seconds: float = math.inf) -> None:
-    """Runs until config.steps or max_seconds, whichever comes first. Call again with the loaded checkpoint to go on."""
+def train(run: Run, folder: Path, dataset: Dataset, max_seconds: float = math.inf) -> None:
+    """Train up to config.steps. The soft time limit is checked after evaluations."""
+    require_dataset(run.dataset_identity, dataset.identity)
+    if run.step or run.segments:
+        print(f"resuming {folder.name} at step {run.step}")
     config, context = run.config, run.model.config.context
-    tokens = train_tokens[: int(len(train_tokens) * config.data_share)]
-    validation = fixed_windows(validation_tokens, context)
+    tokens = dataset.training_prefix(config.data_share)
+    validation = fixed_windows(dataset.validation, context)
     training = fixed_windows(tokens, context, min(len(validation), (len(tokens) - 1) // context))
     run.model.train()
     batch_losses: list[float] = []
@@ -185,20 +192,20 @@ def main() -> None:
     parser.add_argument("--dropout", type=float, default=0.0)
     parser.add_argument("--data-share", type=float, default=1.0)
     parser.add_argument("--seed", type=int, default=1)
-    parser.add_argument("--max-seconds", type=float, default=1300)
+    parser.add_argument("--max-seconds", type=float, default=1300, help="soft time limit, checked after evaluations")
     parser.add_argument("--output", required=True, help="result file under results/")
     args = parser.parse_args()
 
     folder = CHECKPOINTS / args.name
+    dataset = load_dataset()
     if (folder / "last.pt").exists():
         run = load(folder / "last.pt")
-        print(f"resuming {args.name} at step {run.step}")
     else:
-        tokenizer = load_tokenizer()
-        model_config = ModelConfig(tokenizer.vocab_size, args.context, args.layers, args.heads, args.width, args.dropout)
+        model_config = ModelConfig(dataset.tokenizer.vocab_size, args.context, args.layers, args.heads, args.width, args.dropout)
         samples = (0, args.steps // 20 // 250 * 250, args.steps // 4 // 250 * 250, args.steps)
-        run = start(model_config, TrainConfig(args.steps, seed=args.seed, data_share=args.data_share, sample_steps=samples), tokenizer)
-    train(run, folder, load_tokens("train"), load_tokens("validation"), args.max_seconds)
+        config = TrainConfig(args.steps, seed=args.seed, data_share=args.data_share, sample_steps=samples)
+        run = start(model_config, config, dataset.tokenizer, dataset_identity=dataset.identity)
+    train(run, folder, dataset, args.max_seconds)
     write_result(args.output, summary(run))
 
 

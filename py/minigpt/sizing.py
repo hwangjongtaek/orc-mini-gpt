@@ -4,15 +4,16 @@ import time
 
 import torch
 
+from .dataset import load_token_data
 from .model import ModelConfig
 from .results import environment, write_result
-from .train import TrainConfig, load_tokenizer, load_tokens, start, train_step
+from .train import TrainConfig, start, train_step
 
 SIZES = [(2, 4, 128, 128), (4, 4, 192, 128), (4, 4, 256, 128), (6, 6, 384, 128), (4, 4, 192, 256)]
 
 
 def main() -> None:
-    tokenizer, tokens = load_tokenizer(), load_tokens("train")
+    tokenizer, tokens = load_token_data("train")
     rows = []
     for threads in (4, 8):
         torch.set_num_threads(threads)

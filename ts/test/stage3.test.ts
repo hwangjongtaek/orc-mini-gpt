@@ -21,6 +21,19 @@ test("a node used twice receives both gradients", () => {
   assert.equal(x.grad, 7);
 });
 
+test("repeated and shared graphs accumulate only the current backward pass", () => {
+  const x = new Value(2);
+  const shared = x.mul(x);
+  const loss = shared.mul(3);
+  loss.backward();
+  assert.equal(x.grad, 12);
+  loss.backward();
+  assert.equal(x.grad, 24);
+  shared.mul(2).backward();
+  assert.equal(x.grad, 32);
+  assert.equal(shared.grad, 8);
+});
+
 test("a chain of 100,000 operations does not overflow the call stack", () => {
   const x = new Value(1);
   let y = x;
